@@ -177,7 +177,7 @@ The message goes out under Blake's name, so write it as "I" and take every claim
 
 ## 12. Change this skill
 
-Blake has given standing permission to update this skill as needed: when he changes how the blog works, when a tool used for it changes, or when a step turns out to be wrong. **The change isn't finished until it's on GitHub.** Afterward, tell him exactly what changed and link the commit.
+Blake has given standing permission to update this skill as needed: when he changes how the blog works, when a tool used for it changes, or when a step turns out to be wrong. **The change isn't finished until it's on GitHub and Blake has the new skill file.** Afterward, tell him exactly what changed and link the commit.
 
 Ask him first before changing a fixed rule, or before removing or reversing something he wrote.
 
@@ -185,7 +185,7 @@ Ask him first before changing a fixed rule, or before removing or reversing some
 2. Start from a fresh copy of `main`, never the saved copy.
 3. Make the change. If a script changed, run it and look at the result.
 4. Commit to `main` with a message that says what changed and why, in plain language.
-5. Send Blake the new skill file: `git archive --format=zip --prefix=1111-blog/ -o 1111-blog.skill HEAD`. He only needs to save it when section 1, the fixed rules or the scripts change.
+5. Send Blake the new skill file in the same reply, every time, however small the change and without being asked: `git archive --format=zip --prefix=1111-blog/ -o 1111-blog.skill HEAD`. Build it after the push, so it matches GitHub, and ask him to save it.
 
 ### Suggestions from other people
 
