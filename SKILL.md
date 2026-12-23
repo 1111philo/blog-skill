@@ -158,11 +158,13 @@ The blurb leads with the most human line in the post, and never promises somethi
 
 ### The 1111 Slack
 
-Post one message in one channel, through the Slack connector. Read the channel's topic and its recent messages first, to check that it still fits and that nobody has shared the link already.
+Post one message in one channel, through the Slack connector. Channels change, so choose the channel fresh each time and never from memory:
 
-- **#ai-leaders** is the default, because Blake shares most posts there.
-- **#fest** is for posts about NOAI.
-- **#announcements** reaches everyone, so use it only for news that affects the whole group. If you aren't sure, use #ai-leaders.
+1. List the current public channels Blake is in, and read their topics and descriptions.
+2. Look at where he shared his recent blog posts.
+3. Pick the channel whose people will care most about this post. Use a channel that reaches everyone only for news that affects the whole group.
+4. Read the channel's recent messages, to check that the post fits and that nobody has shared the link already.
+5. If no channel clearly fits, ask Blake.
 
 The message goes out under Blake's name, so write it as "I" and take every claim from the post. Say what it is, why it matters to the people in that channel, and what they can do with it, in two to four sentences. Then add the link. Never use @channel, @here or @everyone unless he asks for it on that post.
 
