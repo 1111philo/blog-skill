@@ -154,7 +154,7 @@ His message that it's published is the go-ahead for one post on each network Jet
 4. Share the link in the 1111 Slack, as described below.
 5. Report what went where, with the exact text.
 
-The blurb leads with the most human line in the post, and never promises something the post doesn't deliver. One idea, then the link. No hashtags unless he asks. Name the writer of a guest post.
+The blurb leads with the most human line in the post, and never promises something the post doesn't deliver. One idea, then the link. No hashtags unless he asks. Name the writer of a guest post. When a post really does relate to WordPress, say so in the blurb, because that's how many people find Blake.
 
 ### The 1111 Slack
 
