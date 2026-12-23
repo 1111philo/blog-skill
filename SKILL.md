@@ -130,7 +130,7 @@ The category color goes in three places: the title words, the tape and the starf
 1. Generate the art with `wpcom-media-generate` at 16:9: no text, the left 42% blank cream paper, one strip of bright **red** tape and one **blue** starfield hole. The script finds those two by color.
 2. Look at it. Regenerate if there is garbled lettering, art on the left, or another large red or blue area.
 3. Add the color and title: `python3 scripts/feature_image.py --image art.png --color "#503AA8" --title "..." --subtitle "..." --out final.jpg`. Add `--byline` for a guest or for Claude. It needs pillow, numpy and opencv-python-headless.
-4. Look at the result. If a line breaks badly, add `|` where each line should end, such as `--title "Open Sourcing | My AI | Blogging Skill"`. Never split a name or "Open Source" across lines. Then upload it with `wpcom-media-upload` and `wpcom-media-create`. Give it alt text that includes the words on it.
+4. Look at the result. If the lines look uneven, add `|` where each line should end, such as `--title "Open Sourcing | My AI | Blogging Skill"`. Every line is then sized to fill the same width, so the shortest line becomes the biggest. Put the hook there. Never split a name or "Open Source" across lines. Then upload it with `wpcom-media-upload` and `wpcom-media-create`. Give it alt text that includes the words on it.
 5. If the upload is blocked, the workspace needs `public-api.wordpress.com` on its list of allowed websites. Meanwhile, send Blake the file and its alt text, and say the draft has no image yet.
 
 ## 10. Send it to WordPress

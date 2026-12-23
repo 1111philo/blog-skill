@@ -3,7 +3,8 @@
 
 python3 feature_image.py --image art.png --category Sermons --title "Testing What Lasts" \
     --subtitle "Why 1111 is becoming an AI Safety org" --out final.jpg [--byline "Claude"] [--no-recolor]
-Put | in the title or subtitle to choose where lines break: "Open Sourcing | My AI | Blogging Skill"
+Put | in the title to choose where lines break. Each line, and the subtitle, is then sized to fill the same width:
+"Open Sourcing | My AI | Blogging Skill"
 Needs: pillow, numpy, opencv-python-headless. The left 42% of the art should be blank paper.
 """
 import argparse, os, sys
@@ -44,11 +45,15 @@ def scrap(img,x,y,txt,font,px,bg,fg,p,ang,rng):
 def wrap(words,font,px,p,maxw,gap):
     rows=[[]]; cur=0
     for w in words:
-        if w=='|': rows.append([]); cur=0; continue
         n=size(w,font,px,p)[0]
         if rows[-1] and cur+n>maxw: rows.append([]); cur=0
         rows[-1].append(w); cur+=n+gap
     return rows
+def fill(line,p,width,gap):
+    """Largest size at which these words fit the width on one line."""
+    words=line.upper().split(); px=20
+    while sum(size(w,TITLE,px+1,p)[0] for w in words)+gap*(len(words)-1)<=width: px+=1
+    return words,px
 def main():
     a=argparse.ArgumentParser(); add=a.add_argument
     add('--image',required=True); add('--category',default=''); add('--color',default='',help='hex from the guide page, e.g. #503AA8; overrides --category'); add('--title',required=True); add('--subtitle',default='')
@@ -61,19 +66,26 @@ def main():
     if not o.no_recolor: src=recolor(src,c)
     im=Image.fromarray(cv2.cvtColor(src,cv2.COLOR_BGR2RGB)); rng=np.random.default_rng(1111)
     fg=WHITE if contrast(c,WHITE)>=4 else INK; X,maxw,p,q=85,590,(.16,.12),(.4,.4)
-    for px in range(124,43,-4):          # largest title that fits the blank side
-        s=max(38,round(px*.46)); t=wrap(o.title.upper().split(),TITLE,px,p,maxw,14); u=wrap(o.subtitle.upper().split(),TITLE,s,p,maxw,8) if o.subtitle else []
-        rh=lambda f,z,pp:size('HX',f,z,pp)[1]
-        th=len(t)*(rh(TITLE,px,p)+10)+(16+len(u)*(rh(TITLE,s,p)+10) if u else 0)+24+rh(TYPE,28,q)
-        if all('|' not in x or len(r)==x.count('|')+1 for x,r in ((o.title,t),(o.subtitle,u))) and th<=H*.74 and all(size(w,TITLE,px,p)[0]<=maxw for w in o.title.upper().split()): break
-    else: sys.exit('Title is too long for the image. Use a shorter one here.')
-    y=(H-th)//2; k=0
-    for rows,z,bg,col,gap in ((t,px,c,fg,14),(u,s,WHITE,INK,8)):
-        if rows is u and u: y+=16
-        for row in rows:
-            x=X
-            for w in row: scrap(im,x,y,w,TITLE,z,bg,col,p,(1.1,-.8,.9,-.5)[k%4],rng); x+=size(w,TITLE,z,p)[0]+gap; k+=1
-            y+=rh(TITLE,z,p)+10
+    rh=lambda f,z,pp:size('HX',f,z,pp)[1]
+    if '|' in o.title:
+        for width in range(maxw+30,300,-10):  # widest block that fits the height
+            rows=[(*fill(l,p,width,14),c,fg,14) for l in o.title.split('|')]
+            if o.subtitle: rows.append((*fill(o.subtitle.replace('|',' '),p,width,8),WHITE,INK,8))
+            th=sum(rh(TITLE,r[1],p)+10 for r in rows)+(16 if o.subtitle else 0)+24+rh(TYPE,28,q)
+            if th<=H*.8: break
+    else:
+        for px in range(124,43,-4):          # largest title that fits the blank side
+            s=max(38,round(px*.46)); t=wrap(o.title.upper().split(),TITLE,px,p,maxw,14); u=wrap(o.subtitle.upper().split(),TITLE,s,p,maxw,8) if o.subtitle else []
+            th=len(t)*(rh(TITLE,px,p)+10)+(16+len(u)*(rh(TITLE,s,p)+10) if u else 0)+24+rh(TYPE,28,q)
+            if th<=H*.74 and all(size(w,TITLE,px,p)[0]<=maxw for w in o.title.upper().split()): break
+        else: sys.exit('Title is too long for the image. Use a shorter one here.')
+        rows=[(r,px,c,fg,14) for r in t]+[(r,s,WHITE,INK,8) for r in u]
+    y=(H-th)//2; k=0; sub=False
+    for row,z,bg,col,gap in rows:
+        if bg==WHITE and not sub: y+=16; sub=True
+        x=X
+        for w in row: scrap(im,x,y,w,TITLE,z,bg,col,p,(1.1,-.8,.9,-.5)[k%4],rng); x+=size(w,TITLE,z,p)[0]+gap; k+=1
+        y+=rh(TITLE,z,p)+10
     scrap(im,X,y+24,o.byline,TYPE,28,WHITE,INK,q,.4,rng); im.save(o.out,quality=90)
     print(f'{o.out}  {W}x{H}  title contrast {contrast(c,fg):.1f}:1')
 main()
