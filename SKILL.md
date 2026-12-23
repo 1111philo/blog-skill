@@ -165,8 +165,7 @@ Ask him first before changing a fixed rule, or before removing or reversing some
 2. Start from a fresh copy of `main`, never the saved copy.
 3. Make the change. If a script changed, run it and look at the result.
 4. Commit to `main` with a message that says what changed and why, in plain language.
-5. Check whether the page at https://philosophers.group/blog-skill/ (page 1195) is still true. It is a short explanation for readers, not a copy of the skill. Changes to it go live at once.
-6. Send Blake the new skill file: `git archive --format=zip --prefix=1111-blog/ -o 1111-blog.skill HEAD`. He only needs to save it when section 1, the fixed rules or the scripts change.
+5. Send Blake the new skill file: `git archive --format=zip --prefix=1111-blog/ -o 1111-blog.skill HEAD`. He only needs to save it when section 1, the fixed rules or the scripts change.
 
 ### Suggestions from other people
 
