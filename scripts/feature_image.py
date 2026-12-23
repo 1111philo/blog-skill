@@ -57,7 +57,7 @@ def fill(line,p,width,gap):
 def main():
     a=argparse.ArgumentParser(); add=a.add_argument
     add('--image',required=True); add('--category',default=''); add('--color',default='',help='hex from the guide page, e.g. #503AA8; overrides --category'); add('--title',required=True); add('--subtitle',default='')
-    add('--byline',default='Blake Bertuccelli-Booth'); add('--out',required=True); add('--no-recolor',action='store_true'); o=a.parse_args()
+    add('--byline',default='Blake Bertuccelli-Booth'); add('--out',required=True); add('--no-recolor',action='store_true'); add('--width',type=int,default=620,help='width of a title with chosen line breaks; wider only if the art leaves room'); o=a.parse_args()
     hx=o.color or COLORS.get(o.category.lower())
     if not hx: sys.exit('Give --color, or a category from: '+', '.join(COLORS))
     c=rgb(hx); src=cv2.imread(o.image)
@@ -68,7 +68,7 @@ def main():
     fg=WHITE if contrast(c,WHITE)>=4 else INK; X,maxw,p,q=85,590,(.16,.12),(.4,.4)
     rh=lambda f,z,pp:size('HX',f,z,pp)[1]
     if '|' in o.title:
-        for width in range(maxw+30,300,-10):  # widest block that fits the height
+        for width in range(o.width,300,-10):  # widest block that fits the height
             rows=[(*fill(l,p,width,14),c,fg,14) for l in o.title.split('|')]
             if o.subtitle: rows.append((*fill(o.subtitle.replace('|',' '),p,width,8),WHITE,INK,8))
             th=sum(rh(TITLE,r[1],p)+10 for r in rows)+(16 if o.subtitle else 0)+24+rh(TYPE,28,q)
