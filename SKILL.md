@@ -92,9 +92,16 @@ Say so, quote the lines, and ask what the writer would say out loud. The signs:
 
 Audience shapes the way in, the examples and the jargon. It never decides what Blake believes or writes about.
 
-Most readers fall into a few groups: people learning AI skills, many of them students in Bangladesh and the southern US; people who care about New Orleans, art and culture; and people who work in Open Source, education and technology.
+Most readers fall into a few groups:
 
-Themes that reach the most of them:
+- **People who know Blake.** Friends and acquaintances from different parts of his life. They may not know his work, so say in a few words what 1111, **plato** or NOAI is. Don't assume that they share an interest in AI.
+- **People learning AI skills,** many of them students in Bangladesh and the southern US.
+- **People who care about New Orleans, art and culture.**
+- **People who work in Open Source, education and technology.**
+
+What the first group shares is Blake, so the story and the reason he cares come before the technology. If a friend outside tech would stop reading by the second paragraph, rework the opening.
+
+Themes that reach the most of the other groups:
 
 1. Getting experience before the first job
 2. Honesty about AI and work, including what is uncertain
