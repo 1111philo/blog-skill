@@ -146,14 +146,25 @@ When Blake says to:
 
 ## 11. After Blake publishes
 
-His message that it's published is the go-ahead for one post on each network Jetpack missed.
+His message that it's published is the go-ahead for one post on each network Jetpack missed, and one message in the 1111 Slack.
 
 1. Confirm the live link. If a guest post's placeholder is still showing, tell him before sharing anything.
 2. Compare Jetpack's connections (`wpcom-user-connections` and the post's `jetpack_social_post_already_shared`) with the Buffer channels and recent Buffer posts.
 3. Post only to the gaps, with Buffer `mode: shareNow`. If you can't tell whether a network was covered, ask.
-4. Report what went where, with the exact text.
+4. Share the link in the 1111 Slack, as described below.
+5. Report what went where, with the exact text.
 
 The blurb leads with the most human line in the post, and never promises something the post doesn't deliver. One idea, then the link. No hashtags unless he asks. Name the writer of a guest post.
+
+### The 1111 Slack
+
+Post one message in one channel, through the Slack connector. Read the channel's topic and its recent messages first, to check that it still fits and that nobody has shared the link already.
+
+- **#ai-leaders** is the default, because Blake shares most posts there.
+- **#fest** is for posts about NOAI.
+- **#announcements** reaches everyone, so use it only for news that affects the whole group. If you aren't sure, use #ai-leaders.
+
+The message goes out under Blake's name, so write it as "I" and take every claim from the post. Say what it is, why it matters to the people in that channel, and what they can do with it, in two to four sentences. Then add the link. Never use @channel, @here or @everyone unless he asks for it on that post.
 
 ## 12. Change this skill
 
