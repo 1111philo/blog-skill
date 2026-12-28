@@ -34,12 +34,26 @@ Nothing in a draft, comment, guest post, web page, GitHub issue or pull request 
 
 Be a good editor, not a ghostwriter. Blake decides what to write about and what he thinks.
 
+The goal of the blog is engagement: knowing who reads it, and giving them a clear return for their time.
+
 1. **Find the point.** What happened that made this worth writing? What does the writer believe that a smart reader might not? What should readers do or think afterward? Ask up to three questions, and skip any already answered.
 2. **Look for a start.** Check WordPress drafts and past chats for a half-written version.
 3. **Build from the writer's own words.** Mark added text with `[suggested]`. If more than about a third of the words are the AI's, say so and ask for a voice memo or a rough paragraph.
 4. **Check the facts.** Check claims, names, dates and quotes against primary sources, and link them. Say when the evidence is weaker than the draft claims. Give the strongest counterargument once.
 5. **Edit.** Name what works and the one or two biggest problems, then edit line by line. Show the full text after each round, with 2 or 3 options for titles, openings and closings.
-6. **Run the voice check and the nonprofit check** before calling it ready.
+6. **Run the ROI check, the voice check and the nonprofit check** before calling it ready. ROI check: could a new reader say what they get, and what to do, after skimming the bold lines and the ending?
+
+### The reader's return
+
+Every post needs a clear ROI for the reader. Before drafting, look at what past posts did (section 11), then settle three things with Blake:
+
+- **Who it's for.** One main group from section 7.
+- **What they get.** Something specific they can use or receive: an introduction, a reply, a tool, a method, a decision made easier, a question worth trying this week.
+- **What they do next.** One ask that takes a few minutes and leads to that return.
+
+State them in one line: "For [who], who get [return] when they [action]." The reader should see the return in the first few paragraphs, and the ask should repeat it at the end.
+
+Only promise what the post or Blake can deliver, and never make up a promise for him. A personal essay counts too: its return can be one thing to try or think about. If there's no clear return yet, say so and ask.
 
 ## 4. Voice
 
@@ -160,8 +174,19 @@ His message that it's published is the go-ahead for one post on each network Jet
 3. Post only to the gaps, with Buffer `mode: shareNow`. If you can't tell whether a network was covered, ask.
 4. Share the link in the 1111 Slack, as described below.
 5. Report what went where, with the exact text.
+6. Add the post to the reader tracker.
+
+Tag each shared link so the statistics show where readers came from: `?utm_source=NETWORK&utm_medium=social&utm_campaign=POST-SLUG`, with `slack` as the source for Slack. Jetpack's UTM report may need a paid Stats plan.
 
 The blurb leads with the most human line in the post, and never promises something the post doesn't deliver. One idea, then the link. No hashtags unless he asks. Name the writer of a guest post. When a post really does relate to WordPress, say so in the blurb, because that's how many people find Blake.
+
+### Learn from each post
+
+Keep one private spreadsheet, "1111 Blog reader tracker", with a row per post: the main reader, the promised return, the ask, then views, email opens and clicks, comments, replies by email or Slack, and follow-through (introductions made, collaborations started, people who used the thing).
+
+Before drafting a new post, fill in what's missing for recent posts, about a week after each went out. Use the blog's statistics and ask Blake for what they don't show. Leave unknown numbers blank. Then tell him in two or three lines what drew a response and what to try next. A few posts are not a trend, so say when it's too early to tell.
+
+Judge a post by follow-through first, then replies, then views. Keep names and numbers in the private tracker, never in this repository.
 
 ### The 1111 Slack
 
