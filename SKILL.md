@@ -130,14 +130,14 @@ People subscribe to categories, so new ones are rare. Try an existing category f
 
 ## 9. Featured images
 
-Every image is an abstract Dadaist paper collage: aged cream paper, torn edges, black-and-white engravings, a strip of tape, a torn hole showing a starfield, ink spatter and newsprint. One metaphor carries the post's idea. The artwork sits on the right and the title on the left.
+Every image is an abstract Dadaist paper collage: aged cream paper, torn edges, black-and-white engravings, a strip of tape, a torn hole showing a starfield, ink spatter and newsprint. One metaphor carries the post's idea. The artwork sits on the right and the title on the left. The paper fills the whole frame, edge to edge, with no table, wood or border behind it. The art is a dense, layered cluster of scraps, not one or two objects on an empty page.
 
 The category color goes in three places: the title words, the tape and the starfield. The paper stays cream, because tinting the whole image makes the title harder to read. Each category also has its own motif, so nobody has to rely on color alone. Images don't depict real, living people.
 
 1. Generate the art with `wpcom-media-generate` at 16:9: no text, the left 42% blank cream paper, one strip of bright **red** tape and one **blue** starfield hole. The script finds those two by color.
-2. Look at it. Regenerate if there is garbled lettering, art on the left, or another large red or blue area.
+2. Look at it. Regenerate if there is garbled lettering, a brand name, art on the left, another large red or blue area, or anything showing behind the paper.
 3. Add the color and title: `python3 scripts/feature_image.py --image art.png --color "#503AA8" --title "..." --subtitle "..." --out final.jpg`. Add `--byline` for a guest or for Claude. It needs pillow, numpy and opencv-python-headless.
-4. Look at the result. **Size is an editorial decision: the biggest words must be the news.** To choose, add `|` where each line should end, such as `--title "Open Sourcing | My AI Blogging Skill"`. Every line is then sized to fill the same width, so shorter lines come out bigger. If the wrong words come out biggest, change the breaks. Use `--width 700` only if the art leaves room. Never split a name or "Open Source" across lines. Then upload it with `wpcom-media-upload` and `wpcom-media-create`. Give it alt text that includes the words on it.
+4. Look at the result next to the featured images of the last few published posts. If it doesn't look like it belongs with them, redo it before showing Blake. **Size is an editorial decision: the biggest words must be the news.** To choose, add `|` where each line should end, such as `--title "Open Sourcing | My AI Blogging Skill"`. Every line is then sized to fill the same width, so shorter lines come out bigger. If the wrong words come out biggest, change the breaks. Use `--width 700` only if the art leaves room. Never split a name or "Open Source" across lines. Then upload it with `wpcom-media-upload` and `wpcom-media-create`. Give it alt text that includes the words on it.
 5. If the upload is blocked, the workspace needs `public-api.wordpress.com` on its list of allowed websites. Meanwhile, send Blake the file and its alt text, and say the draft has no image yet.
 
 ## 10. Send it to WordPress
